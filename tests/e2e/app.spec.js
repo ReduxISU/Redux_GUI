@@ -47,6 +47,7 @@ test("Problem Add new appears when the typed name matches nothing", async ({ pag
   // Regression for #387: freeSolo used to hide the popup when nothing matched, so the
   // Add new … extender never appeared. keepMounted on the popper keeps that path visible.
   const problemInput = row(page, "Problem").getByRole("combobox");
+  await expect(problemInput).toHaveValue("3SAT");
   await problemInput.click();
   await problemInput.fill("Pull");
   await expect(page.getByRole("button", { name: /Add new problem/i })).toBeVisible();
