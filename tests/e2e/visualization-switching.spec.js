@@ -393,7 +393,17 @@ test("an old request that times out after a switch is not shown as a failure", a
   const oldPictureAsked = page.waitForRequest(/visualizeReduction\?reduction=SipserReduceToClique/);
   await showReduction(page);
   await oldPictureAsked;
+  // Fast-forwarding times out every request still in flight, so wait for Clique's own pictures to
+  // answer first; on a slow runner they can still be loading, and their timeout would be a real failure.
+  const cliquePicture = page.waitForResponse(/visualize\?visualization=CliqueDefaultVisualization/);
+  const cliqueReductionPicture = page.waitForResponse(
+    (response) =>
+      response.url().includes("visualizeReduction?") &&
+      !response.url().includes("SipserReduceToCliqueStandard"),
+  );
   await choose(page, "Problem", "Clique");
+  await cliquePicture;
+  await cliqueReductionPicture;
   await expect(pictures(reductionPane(page)).first()).toBeVisible();
 
   const oldRequestTimedOut = page.waitForEvent("console", (message) =>
