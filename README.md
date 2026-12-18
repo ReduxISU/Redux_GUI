@@ -76,6 +76,8 @@ The GUI finds the API through the `REDUX_BASE_URL` setting. `.env.development` a
 
 The info boxes link each problem, solver, verifier, visualization, and reduction to its source file on GitHub. The repo defaults to `https://github.com/reduxISU/Redux`; set `NEXT_PUBLIC_REDUX_REPO_URL` (e.g. in `.env.local`) to point at a fork. It is read at build time, so restart `npm run dev` after changing it.
 
+The About, Help and Contribute pages link to the API's Swagger page at `https://api.redux.portneuf.cose.isu.edu/swagger/index.html`; set `NEXT_PUBLIC_REDUX_API_DOCS_URL` to link a deployment's own API instead. It is also read at build time.
+
 ### Step 4: Start Development Server
 
 ```bash
