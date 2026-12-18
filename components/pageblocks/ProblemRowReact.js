@@ -206,6 +206,8 @@ export default function ProblemRowReact({
         //  Popover builds Wikipedia URL
         componentLink: problemInfo.problemLink || "",
         sourceLink: problemInfo.sourceLink || "",
+        // Credit for the default instance; absent from the API when a problem doesn't declare it
+        instanceSource: problemInfo.instanceSource || "",
         sourceFile: problemInfo.sourceFile || "",
       }
     : TOOLTIP;
