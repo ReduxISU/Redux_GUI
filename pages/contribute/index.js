@@ -1,4 +1,5 @@
 import { Box, Container, Link, Typography } from "@mui/material";
+import API_DOCS_URL from "../../components/apiDocsUrl";
 import { useThemeMode } from "../../components/ThemeModeContext";
 import { innerCardSx, textColors } from "../../components/theme";
 import StaticSection from "../../components/widgets/StaticSection";
@@ -26,7 +27,7 @@ const helpfulLinks = [
   },
   {
     label: "Swagger",
-    url: "https://api.redux.portneuf.cose.isu.edu/swagger/index.html",
+    url: API_DOCS_URL,
   },
 ];
 
