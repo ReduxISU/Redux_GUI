@@ -50,11 +50,9 @@ export default function VisualizationLogic({
 
   const handleBar = () => {};
 
-  // The gadget map is only needed to draw the reduction or highlight gadgets, so it is not
-  // requested otherwise. It is stored with the reduction and instance it was built for, and the
-  // pictures are remapped from the current data on each render, so an answer for an earlier
-  // problem or reduction can never be drawn.
-  const wantGadgets = visualizationState.reductionOn || visualizationState.gadgetsOn;
+  // Request the gadget map while showing the reduction. Key it by reduction and instance
+  // so the pictures can use the current map while ignoring answers for earlier choices.
+  const wantGadgets = visualizationState.reductionOn;
   const gadgetKey =
     wantGadgets && url && chosenReductionType && problemInstance
       ? `${chosenReductionType}|${problemInstance}`
