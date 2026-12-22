@@ -191,6 +191,19 @@ about two seconds before the rest of the app sees your change
 (`components/pageblocks/ProblemRowReact.js`), so a test that types and immediately asserts will
 be flaky.
 
+### Unit-testing logic from a React component
+
+Run the unit suite with `npm test`. It uses Node's test runner without the app's JSX
+and browser setup. Put logic you want to unit-test in a small module without React
+or MUI imports, then import the same function in the component and its test.
+`components/widgets/optionKeys.js` and `tests/unit/search-bar-option-keys.test.mjs`
+show this pattern.
+
+Assert the function's behavior directly. Avoid reading a component's source text
+in a unit test, since a refactor can change the text while preserving the behavior.
+For what a component renders or how it responds to user actions, add a Playwright
+test in `tests/e2e/`.
+
 ### Before you open a pull request
 
 ```bash
