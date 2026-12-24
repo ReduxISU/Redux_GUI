@@ -70,6 +70,35 @@ async function showReduction(page) {
   await toggle.check();
 }
 
+test("gadget highlighting needs a visible reduction", async ({ page }) => {
+  // A busy backend can retry gadget requests. Return a successful map so this test counts triggers.
+  await page.route(/\/api\/redux\/ProblemProvider\/gadgets\?/, (route) =>
+    route.fulfill({ json: [] }),
+  );
+  const requests = recordRequests(page);
+  const gadgetRequests = () => requests.filter((url) => url.startsWith("ProblemProvider/gadgets?"));
+
+  await page.goto("/");
+  const visualizeRow = row(page, "Visualize");
+  await expect(pictures(visualizeRow).first()).toBeVisible();
+  const reduction = visualizeRow.getByLabel("Show reduction");
+  const gadgets = visualizeRow.getByLabel("Highlight gadgets");
+  await expect(gadgets).toBeDisabled();
+  await expect(gadgets).not.toBeChecked();
+  expect(gadgetRequests()).toHaveLength(0);
+
+  await showReduction(page);
+  await expect(gadgets).toBeEnabled();
+  await gadgets.check();
+  await expect(pictures(reductionPane(page)).first()).toBeVisible();
+  expect(gadgetRequests()).toHaveLength(1);
+
+  await reduction.uncheck();
+  await expect(gadgets).toBeDisabled();
+  await expect(gadgets).not.toBeChecked();
+  expect(gadgetRequests()).toHaveLength(1);
+});
+
 test("switching problems with Show reduction on never brings back the old problem's pictures", async ({
   page,
 }) => {
