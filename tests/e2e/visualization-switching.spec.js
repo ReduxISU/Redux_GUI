@@ -71,6 +71,10 @@ async function showReduction(page) {
 }
 
 test("gadget highlighting needs a visible reduction", async ({ page }) => {
+  // A busy backend can retry gadget requests. Return a successful map so this test counts triggers.
+  await page.route(/\/api\/redux\/ProblemProvider\/gadgets\?/, (route) =>
+    route.fulfill({ json: [] }),
+  );
   const requests = recordRequests(page);
   const gadgetRequests = () => requests.filter((url) => url.startsWith("ProblemProvider/gadgets?"));
 
@@ -87,7 +91,7 @@ test("gadget highlighting needs a visible reduction", async ({ page }) => {
   await expect(gadgets).toBeEnabled();
   await gadgets.check();
   await expect(pictures(reductionPane(page)).first()).toBeVisible();
-  await expect.poll(() => gadgetRequests().length).toBe(1);
+  expect(gadgetRequests()).toHaveLength(1);
 
   await reduction.uncheck();
   await expect(gadgets).toBeDisabled();
