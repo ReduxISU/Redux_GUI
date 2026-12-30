@@ -14,6 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
+import API_DOCS_URL from "../../components/apiDocsUrl";
 import { requestContributorDirectory, requestContributorProfile } from "../../components/redux";
 import { useThemeMode } from "../../components/ThemeModeContext";
 import { innerCardSx, surfaceColors, textColors } from "../../components/theme";
@@ -474,7 +475,7 @@ export default function AboutUsPage() {
                   >
                     Learn more:{" "}
                     <Link
-                      href="https://api.redux.portneuf.cose.isu.edu/swagger/index.html"
+                      href={API_DOCS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       underline="hover"
