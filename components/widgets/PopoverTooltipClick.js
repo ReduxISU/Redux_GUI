@@ -116,6 +116,12 @@ function PopoverTooltipClick({ toolTip = {} }) {
               </Typography>
             ) : null}
 
+            {t.instanceSource ? (
+              <Typography variant="body2" sx={{ mb: 0.75, lineHeight: 1.35 }}>
+                <strong>Default instance from:</strong> {t.instanceSource}
+              </Typography>
+            ) : null}
+
             {t.sourceFile ? (
               <Typography variant="body2" sx={{ mb: 0.75, lineHeight: 1.35 }}>
                 <strong>Code:</strong>{" "}
