@@ -123,7 +123,6 @@ export default function VisualizeRowReact({
 
   const [showGadgets, setShowGadgets] = useState(false);
   const [showReduction, setShowReduction] = useState(false);
-  const [disableGadget, setDisableGadget] = useState(false);
   const disableSolution = !problemName;
   const disableReduction = !chosenReductionType;
 
@@ -347,7 +346,10 @@ export default function VisualizeRowReact({
   // A problem with nothing to reduce turns "Show reduction" off. The reduction type is empty
   // while a new problem's or target's options load, so that alone is not a reason to turn it off.
   useWhenChanged([noReductions], () => {
-    if (noReductions) setShowReduction(false);
+    if (noReductions) {
+      setShowReduction(false);
+      setShowGadgets(false);
+    }
   });
 
   // What each side of the picture pane shows: "loading" until the picture and everything it needs
@@ -444,6 +446,7 @@ export default function VisualizeRowReact({
 
   function handleSwitch3Change(e) {
     setShowReduction(e.target.checked);
+    if (!e.target.checked) setShowGadgets(false);
   }
   function handleRefreshButton() {
     setSvgIsLoading(false);
@@ -620,7 +623,7 @@ export default function VisualizeRowReact({
             />
             <FormControlLabel
               sx={{ color: text.body }}
-              disabled={disableGadget}
+              disabled={!showReduction}
               checked={showGadgets}
               control={<Switch id="highlightGadgets" />}
               label={SWITCHES.switch2}
